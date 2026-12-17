@@ -6,8 +6,8 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
  manager.className='panel';manager.id='upiManager';
  manager.innerHTML=`<h2>Manage UPI Apps</h2>
  <button id="addUPI" type="button">＋ Add UPI app</button>
- <form id="upiForm" hidden>
  <button type="button" class="secondary" id="hsbcSetup">Use HSBC Simply Pay shortcut</button>
+ <form id="upiForm" hidden>
  <p class="muted" id="hsbcHelp" hidden>On iPhone, create a shortcut named HSBCSimplyPay with one Open App action for HSBC Simply Pay. Test it here, then save. No payment details are sent.</p>
  <label>App name<input id="upiName"  required maxlength="36" placeholder="Google Pay"></label>
  <label>App launch link<input id="upiURL" required maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="gpay://"></label>
@@ -65,7 +65,12 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
    if(confirm('Test this link?\n'+url+'\nOnly open links you trust.'))location.assign(url);
  }
  $('hsbcSetup').onclick=()=>{
-   $('upiName').value='HSBC Simply Pay';
+   const rows=entries();
+   const existing=rows.find(x=>x.url===hsbcShortcut)||rows.find(x=>!x.builtin&&/^hsbc(\s*simply?\s*pay)?$/i.test(x.name));
+   editing=existing?.name||'';
+   form.hidden=false;
+   $('upiName').value=editing||'HSBC Simply Pay';
+   requestAnimationFrame(()=>$('hsbcSetup').scrollIntoView({block:'center'}));
    $('upiURL').value=hsbcShortcut;
    $('hsbcHelp').hidden=false;
    msg.textContent='';

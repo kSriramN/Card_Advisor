@@ -32,3 +32,4 @@ body:has(#cwPay[open]){overflow:hidden}
 #upiForm[hidden]{display:none!important}
 #cwPay .apps{grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr))}
 #cwPay .apps a{overflow-wrap:anywhere}
+#upiManager #hsbcSetup{display:block;width:100%;min-height:44px;background:var(--thbg);color:var(--th);border:1px solid var(--th);margin:10px 0}
