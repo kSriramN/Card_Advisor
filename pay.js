@@ -1,4 +1,5 @@
 function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBackup}){
+ const hsbcShortcut='shortcuts://run-shortcut?name=HSBCSimplyPay';
  const defaults=['BHIM','CRED','Amazon Pay'].map((name,i)=>({name,url:['bhim://','credpay://','amazonpay://'][i],builtin:true}));
  const apps=[],targets=[];
  const manager=document.createElement('section');
@@ -6,7 +7,9 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
  manager.innerHTML=`<h2>Manage UPI Apps</h2>
  <button id="addUPI" type="button">＋ Add UPI app</button>
  <form id="upiForm" hidden>
- <label>App name<input id="upiName" required maxlength="36" placeholder="Google Pay"></label>
+ <button type="button" class="secondary" id="hsbcSetup">Use HSBC Simply Pay shortcut</button>
+ <p class="muted" id="hsbcHelp" hidden>On iPhone, create a shortcut named HSBCSimplyPay with one Open App action for HSBC Simply Pay. Test it here, then save. No payment details are sent.</p>
+ <label>App name<input id="upiName"  required maxlength="36" placeholder="Google Pay"></label>
  <label>App launch link<input id="upiURL" required maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="gpay://"></label>
  <p class="muted">Use a trusted app link or HTTPS address. Custom links open the app only. Scan the QR inside the app.</p>
  <button type="button" id="tryUPI" class="secondary">Test launch</button>
@@ -18,6 +21,7 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
  const form=$('upiForm'),msg=$('upiMsg');
  let editing='';
  function validLink(url){
+   if(url===hsbcShortcut)return true;
    if(typeof url!=='string'||url.length>500||/[\s\\@<>"'`\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(url))return false;
    const m=/^([a-z][a-z0-9+.-]*):\/\//i.exec(url);
    if(!m||/^(javascript|data|file|blob|about|vbscript|filesystem|intent|http|upi|sms|tel|mailto|shortcuts|itms-services|view-source)$/i.test(m[1]))return false;
@@ -52,6 +56,7 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
    lockForBackup();form.hidden=true;editing='';drawApps();msg.textContent=message;
  }
  function editApp(row){
+   $('hsbcHelp').hidden=row?.url!==hsbcShortcut;
    editing=row?.name||'';form.hidden=false;msg.textContent='';
    $('upiName').value=editing;$('upiURL').value=row?.url||'';$('upiName').focus();
  }
@@ -59,6 +64,12 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
    if(!validLink(url)){msg.textContent='Enter a valid app launch link such as gpay:// or a trusted HTTPS URL.';return}
    if(confirm('Test this link?\n'+url+'\nOnly open links you trust.'))location.assign(url);
  }
+ $('hsbcSetup').onclick=()=>{
+   $('upiName').value='HSBC Simply Pay';
+   $('upiURL').value=hsbcShortcut;
+   $('hsbcHelp').hidden=false;
+   msg.textContent='';
+ };
  $('tryUPI').onclick=()=>testURL($('upiURL').value.trim());
  $('addUPI').onclick=()=>editApp();
  $('cancelUPI').onclick=()=>{form.hidden=true;editing='';msg.textContent=''};
