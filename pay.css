@@ -24,3 +24,11 @@ body:has(#cwPay[open]){overflow:hidden}
 #cwPay .line button{padding:6px 9px;min-height:34px;margin:5px 5px 0 0;font-size:12px}
 #cwPay [hidden]{display:none!important}
 #cwPay .error{color:#a02c23}
+#upiManager .upiRow,#upiForm{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px;overflow-wrap:anywhere}
+#upiManager button{width:auto;min-height:39px;font-size:13px;margin:6px 4px 0 0;padding:9px 12px}
+#upiManager #addUPI{width:100%;background:var(--th);color:white}
+#upiManager input{font-size:16px;min-width:0;width:100%;margin:5px 0 12px}
+#upiMsg{font-size:14px;margin-top:8px}
+#upiForm[hidden]{display:none!important}
+#cwPay .apps{grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr))}
+#cwPay .apps a{overflow-wrap:anywhere}

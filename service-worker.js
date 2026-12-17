@@ -1,4 +1,4 @@
-const CACHE='cardwise-manager-v28';
+const CACHE='cardwise-manager-v29';
 const files=['./','./index.html','./manifest.webmanifest','./icon.svg','./pay.js','./pay.css','./jsQR.js','./offers.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cardwise-manager-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

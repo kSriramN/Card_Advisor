@@ -1,5 +1,92 @@
 function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBackup}){
- const apps=['BHIM','CRED','Amazon Pay'],schemes=['bhim','credpay','amazonpay'];
+ const defaults=['BHIM','CRED','Amazon Pay'].map((name,i)=>({name,url:['bhim://','credpay://','amazonpay://'][i],builtin:true}));
+ const apps=[],targets=[];
+ const manager=document.createElement('section');
+ manager.className='panel';manager.id='upiManager';
+ manager.innerHTML=`<h2>Manage UPI Apps</h2>
+ <button id="addUPI" type="button">＋ Add UPI app</button>
+ <form id="upiForm" hidden>
+ <label>App name<input id="upiName" required maxlength="36" placeholder="Google Pay"></label>
+ <label>App launch link<input id="upiURL" required maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="gpay://"></label>
+ <p class="muted">Use a trusted app link or HTTPS address. Custom links open the app only. Scan the QR inside the app.</p>
+ <button type="button" id="tryUPI" class="secondary">Test launch</button>
+ <button type="submit">Save app</button>
+ <button type="button" id="cancelUPI" class="secondary">Cancel</button></form>
+ <div id="upiMsg" role="status"></div><div id="upiRows"></div>`;
+ $('view-settings').querySelector('.view-heading')?.after(manager);
+ if(!manager.isConnected)$('view-settings').prepend(manager);
+ const form=$('upiForm'),msg=$('upiMsg');
+ let editing='';
+ function validLink(url){
+   if(typeof url!=='string'||url.length>500||/[\s\\@<>"'`\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(url))return false;
+   const m=/^([a-z][a-z0-9+.-]*):\/\//i.exec(url);
+   if(!m||/^(javascript|data|file|blob|about|vbscript|filesystem|intent|http|upi|sms|tel|mailto|shortcuts|itms-services|view-source)$/i.test(m[1]))return false;
+   try{const u=new URL(url);return !u.username&&!u.password&&!/[?&](pa|am|pn|tr|token|password|pin)=/i.test(url)&&!/^\w+:\/\/(upi\/)?(pay|mandate)\?/i.test(url)}catch{return false}
+ }
+ function entries(){
+   const rows=[],names=new Set(),links=new Set();
+   for(const item of [...(Array.isArray(get().upiApps)?get().upiApps:[]),...defaults]){
+     if(typeof item?.name!=='string')continue;
+     const name=item.name.trim(),key=name.toLowerCase(),fixed=defaults.find(x=>x.name.toLowerCase()===key);
+     if(!name||name.length>36||names.has(key)||(!fixed&&(!validLink(item.url)||defaults.some(x=>x.url===item.url.toLowerCase()))))continue;
+     const row={...(fixed||{name,url:item.url}),disabled:item.disabled===true};
+     if(links.has(row.url.toLowerCase()))continue;
+     names.add(key);links.add(row.url.toLowerCase());rows.push(row);
+   }
+   if(rows.every(x=>x.disabled))rows[0].disabled=false;
+   return rows;
+ }
+ function drawApps(){
+   const rows=entries();
+   targets.splice(0,targets.length,...rows.filter(x=>!x.disabled));
+   apps.splice(0,apps.length,...targets.map(x=>x.name));
+   $('upiRows').innerHTML=rows.map((x,i)=>`<div class="upiRow"><b>${esc(x.name)}</b> · ${x.disabled?'Hidden':'Enabled'}<div class="muted">${esc(x.url)}</div>
+   ${[['toggle',x.disabled?'Enable':'Hide'],['test','Test launch'],...(i?[['up','Move up']]:[]),...(x.builtin?[]:[['edit','Edit'],['delete','Delete']])].map(([action,label])=>`<button type="button" class="secondary" data-row="${i}" data-action="${action}">${label}</button>`).join('')}</div>`).join('');
+ }
+ function commitApps(rows,message,rename){
+   const d=get(),old=d.upiApps,prior=d.payRules;
+   if(!rows.some(x=>!x.disabled)){msg.textContent='Keep at least one UPI app enabled.';return}
+   d.upiApps=rows;
+   if(rename&&Array.isArray(prior))d.payRules=prior.map(r=>r?.app===editing?{...r,app:rename}:r);
+   try{persist()}catch{d.upiApps=old;d.payRules=prior;msg.textContent='Could not save. Check device storage.';return}
+   lockForBackup();form.hidden=true;editing='';drawApps();msg.textContent=message;
+ }
+ function editApp(row){
+   editing=row?.name||'';form.hidden=false;msg.textContent='';
+   $('upiName').value=editing;$('upiURL').value=row?.url||'';$('upiName').focus();
+ }
+ function testURL(url){
+   if(!validLink(url)){msg.textContent='Enter a valid app launch link such as gpay:// or a trusted HTTPS URL.';return}
+   if(confirm('Test this link?\n'+url+'\nOnly open links you trust.'))location.assign(url);
+ }
+ $('tryUPI').onclick=()=>testURL($('upiURL').value.trim());
+ $('addUPI').onclick=()=>editApp();
+ $('cancelUPI').onclick=()=>{form.hidden=true;editing='';msg.textContent=''};
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const name=$('upiName').value.trim(),url=$('upiURL').value.trim(),rows=entries();
+   if(!name||!validLink(url)){msg.textContent='Enter an app name and valid launch link. Payment requests are not supported.';return}
+   if(rows.some(x=>x.name!==editing&&(x.name.toLowerCase()===name.toLowerCase()||x.url.toLowerCase()===url.toLowerCase()))){msg.textContent='This name or link is already saved.';return}
+   const index=rows.findIndex(x=>x.name===editing);
+   if(index<0)rows.push({name,url});else rows[index]={...rows[index],name,url};
+   commitApps(rows,name+' saved.',index>=0?name:null);
+ };
+ $('upiRows').onclick=e=>{
+   const {row,action}=e.target.dataset;if(!action)return;
+   const rows=entries(),i=+row,x=rows[i];
+   if(action==='test')return testURL(x.url);
+   if(action==='edit')return editApp(x);
+   if(action==='delete'){
+     if(!confirm('Delete '+x.name+'? Saved offers will remain inactive.'))return;
+     rows.splice(i,1);
+   }else if(action==='up') [rows[i-1],rows[i]]=[rows[i],rows[i-1]];
+   else x.disabled=!x.disabled;
+   commitApps(rows,'UPI apps updated.');
+ };
+ $('importFile').addEventListener('change',()=>{form.hidden=true;msg.textContent=''});
+ document.addEventListener("cardwise-restored",drawApps);
+ drawApps();
+
  const categories=['Any','Grocery','Dining','Shopping','Fuel','Travel','Bills','Other'];
  const start=document.createElement('button');
  start.id='cwStart';start.innerHTML='Scan &amp; pay <span>Compare UPI offers →</span>';
@@ -40,7 +127,7 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
  let qr=null,feed,origin='',items=[];
  const today=()=>iso(new Date()), month=()=>today().slice(0,7);
  const cards=()=>get().cards.filter(c=>c.active!==false&&c.upi);
- const rules=()=>Array.isArray(get().payRules)?get().payRules.filter(r=>r&&apps.includes(r.app)&&Number(r.value)>0):[];
+ const rules=()=>Array.isArray(get().payRules)?get().payRules.filter(r=>r&&typeof r.app==="string"&&Number(r.value)>0):[];
  const used=r=>Number(r.credits?.[month()])||0;
  const money=v=>'₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});
  function save(rows){
@@ -76,7 +163,16 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
      const link=document.createElement('a');link.className='launch'+(best?.value&&best.app===app?' best':'');link.textContent=app;
      let suffix='';
      if(qr) suffix='upi/pay?'+qr.query+(qr.fixed?'':'&am='+amount.toFixed(2));
-     link.href=schemes[i]+'://'+suffix;
+     const target=targets[i];
+     link.href=target.url+(target.builtin?suffix:'');
+     if(!target.builtin){
+       if(qr)link.textContent=app+' · Open only';
+       link.rel='noreferrer';
+       link.onclick=e=>{
+         if(!confirm('Open '+app+'?\n'+target.url+'\nNo QR or amount is sent. Scan directly in the app.'))e.preventDefault();
+       };
+       $('apps').append(link);return;
+     }
      link.onclick=e=>{
        if(qr&&!(amount>0)){e.preventDefault();$('amt').focus();$('feedback').textContent='Enter a valid amount first.';return}
        if(qr&&!confirm('Open '+app+' for '+money(amount)+' to '+qr.name+' ('+qr.pa+')? Verify the recipient in the app.')){e.preventDefault();return}
@@ -181,6 +277,7 @@ function setupPay({$,esc,iso,dayInRange,daysUntilStatement,get,persist,lockForBa
    };
  }
  function open(id){
+   drawApps();$('appName').innerHTML=options(apps);
    $('amt').value='';$('cat').selectedIndex=0;$('searchOffer').value='';
    const opts=cards().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
    $('payCard').innerHTML='<option value="">Compare today’s cards</option>'+opts;
