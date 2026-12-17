@@ -301,7 +301,7 @@ button.bchip{cursor:pointer}
 button.bchip::after{content:"";position:absolute;inset:-7px -6px}
 .bdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.bdot.red{background:#d64545}.bdot.org{background:#f0901d}.bdot.grn{background:#1e9e6a}
 .bcnt{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;line-height:1.4;white-space:nowrap}.bcnt.warn{background:#fdf1d8;color:#8a5a0b}.bcnt.ok{background:#e2f5ec;color:#11704a}
-</style></head><body><main>
+</style><link rel="stylesheet" href="./pay.css"></head><body><main>
 <header class="app-header"><div class="hrow"><div class="brandmark"><div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg></div><div><div class="brand"><span class="b1">CARD</span><span class="b2">WISE</span></div><div class="tagline" id="verLabel"></div></div></div><button class="secondary smallbtn" id="backupTop"><span aria-hidden="true">↓</span> Backup</button></div><div class="greetrow" id="greetRow"><span id="greet"></span></div></header>
 <nav class="app-nav" aria-label="Main navigation">
   <button class="nav-btn active" data-target="home" type="button"><span>⌂</span><small>Home</small></button>
@@ -459,6 +459,7 @@ if(o.label){setTimeout(function(){check(false);},1500);var last=Date.now();docum
 window.FreshCache={init:init,openDialog:openDialog,check:check,clearAll:clearAll};
 })();
 </script>
+<script src="./jsQR.js"></script><script src="./pay.js"></script>
 <script>
 (()=>{"use strict";
 const KEY="cardwise-user-data-v2", GATE_KEY="cardwise-backup-required-v1";
@@ -538,6 +539,7 @@ function cardHTML(c, referenceDate){
  <div class="count-pill${urgency}${days===null?" unset":""}">${esc(countdown)}</div>
  <div class="meta">Statement: ${esc(statementDate)}${c.due?` · Due day: ${esc(c.due)}`:""}</div>
  ${c.offers?`<div class="offer">${esc(c.offers)}</div>`:""}
+ <button type="button" class="cwPay" data-pay="${esc(c.id)}">Pay via UPI →</button>
  </article>`;
 }
 function renderRecommendations(){
@@ -583,7 +585,7 @@ function edit(id){
  $("upi").checked=!!c.upi;$("nonupi").checked=!!c.nonupi;$("formHeading").textContent="Edit card";$("saveCard").textContent="Confirm card update";$("editorSummaryTitle").textContent="✎ Editing "+c.name;$("cardEditor").open=true;$("cardEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function downloadBackup(){
- const obj={app:"CardWise",formatVersion:3,exportedAt:new Date().toISOString(),cards:data.cards,transactions:data.transactions||[],bills:data.bills||[],rewardTransactions:data.rewardTransactions||[],rewardsVersion:1,userName:data.userName||"",monthlyTarget:Number(data.monthlyTarget)||0,theme:data.theme||""};
+ const obj={app:"CardWise",formatVersion:4,payRules:data.payRules||[],exportedAt:new Date().toISOString(),cards:data.cards,transactions:data.transactions||[],bills:data.bills||[],rewardTransactions:data.rewardTransactions||[],rewardsVersion:1,userName:data.userName||"",monthlyTarget:Number(data.monthlyTarget)||0,theme:data.theme||""};
  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="CardWise-backup-"+iso(new Date())+".json";document.body.appendChild(a);a.click();a.remove();
  try{localStorage.setItem(CHANGE_COUNT_KEY,"0");localStorage.removeItem(GATE_KEY);$("backupToast").classList.remove("show");}catch(e){}
@@ -628,7 +630,7 @@ async function restoreFile(file, fromGate){
   if(!cards.length)throw Error("The selected backup contains zero cards.");
   if(!fromGate&&!confirm("Restore "+cards.length+" cards? This replaces the current card list."))return;
   if(fromGate&&!confirm("Restore "+cards.length+" cards from this backup?"))return;
-  data={version:3,cards,transactions:Array.isArray(x.transactions)?x.transactions:[],bills:Array.isArray(x.bills)?x.bills:[],rewardTransactions:Array.isArray(x.rewardTransactions)?x.rewardTransactions:[],userName:x.userName||data.userName||"",monthlyTarget:Number(x.monthlyTarget)||0,theme:x.theme||data.theme||"",updatedAt:new Date().toISOString()};persist();clearForm();refresh();
+  data={version:3,payRules:Array.isArray(x.payRules)?x.payRules:[],cards,transactions:Array.isArray(x.transactions)?x.transactions:[],bills:Array.isArray(x.bills)?x.bills:[],rewardTransactions:Array.isArray(x.rewardTransactions)?x.rewardTransactions:[],userName:x.userName||data.userName||"",monthlyTarget:Number(x.monthlyTarget)||0,theme:x.theme||data.theme||"",updatedAt:new Date().toISOString()};persist();clearForm();refresh();
   $("restoreGate").classList.remove("show");
   try{localStorage.setItem(CHANGE_COUNT_KEY,"0");}catch(e){}
  }catch(err){(fromGate?$("restoreStatus"):null).textContent=err.message;if(!fromGate)alert("Restore failed: "+err.message);}
@@ -795,8 +797,8 @@ $('parseBulk').onclick=()=>showBulkReview(parseBulk($('bulkText').value));$('cle
 function refresh(){renderRecommendations();renderCards();renderExpenses();renderBills();$('backupInfo').textContent=data.updatedAt?'Last saved: '+new Date(data.updatedAt).toLocaleString():'Starter card list loaded. No edits saved yet.';}
 
 /* ===== v19 Declutter ===== */
-const APP_LABEL='v27 · Compact';
-$('verLabel').textContent=APP_LABEL;$('aboutVer').textContent='CardWise '+APP_LABEL+' · 31 Oct 2026';
+const APP_LABEL='v28 · UPI offers';
+$('verLabel').textContent=APP_LABEL;$('aboutVer').textContent='CardWise '+APP_LABEL+' · 17 Dec 2026';
 $('chkUpd').onclick=async()=>{const m=$('updMsg');m.textContent='Checking…';try{const t=await(await fetch('./index.html?'+Date.now(),{cache:'no-store'})).text();const r=t.match(/APP_LABEL='([^']+)'/);if(!r){m.textContent='Could not read server version.';return;}if(r[1]===APP_LABEL){m.textContent='You are on the latest: '+APP_LABEL;return;}m.textContent='Updating to '+r[1]+'…';for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload();}catch(e){m.textContent='Offline or unreachable.';}};
 function fmt(n){return n>=1e5?(n/1e5).toFixed(1)+'L':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));}
 function collapse(p,title){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=title;d.appendChild(s);while(p.firstChild)d.appendChild(p.firstChild);p.appendChild(d);return d;}
@@ -982,5 +984,6 @@ try{localStorage.removeItem(GATE_KEY);}catch(e){}
 updateReminderControl();
 if(storageProblem)showRestoreGate();
 else if(data.cards.length===0)showRestoreGate();
+if(typeof setupPay==="function")setupPay({$,esc,iso,dayInRange,daysUntilStatement,get:()=>data,persist,lockForBackup});
 })();
 </script></body></html>

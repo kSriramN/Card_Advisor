@@ -1,0 +1,370 @@
+{
+  "checked": "2026-12-17T14:24:34+05:30",
+  "sources": [
+    {
+      "name": "BHIM",
+      "url": "https://www.bhimupi.org.in/offers.html",
+      "items": [],
+      "status": "No current entries"
+    },
+    {
+      "name": "CRED",
+      "url": "https://cred.club/terms",
+      "items": [
+        {
+          "title": "RuPay on CRED UPI",
+          "detail": "Prize draw terms published. Check availability and eligibility in CRED."
+        }
+      ],
+      "status": "Review terms"
+    },
+    {
+      "name": "Amazon Pay",
+      "url": "https://www.amazon.in/amazonpay/home",
+      "items": [],
+      "status": "Check directly"
+    },
+    {
+      "name": "RuPay",
+      "url": "https://www.rupay.co.in/domestic-offers",
+      "items": [],
+      "status": "Unavailable"
+    },
+    {
+      "name": "HSBC",
+      "url": "https://www.hsbc.co.in/credit-cards/offers/",
+      "items": [
+        {
+          "title": "Nykaa Enjoy 10% off up to INR 1,000 on Nykaa Beauty and Nykaa Fashion.",
+          "detail": ""
+        },
+        {
+          "title": "BookMyShow Lounge Enjoy 10% off live events and get buy-one-get-one-free movie tickets on Saturdays with your HSBC credi",
+          "detail": ""
+        },
+        {
+          "title": "Klook Enjoy 20% off up to INR 2,500",
+          "detail": ""
+        },
+        {
+          "title": "Tata CliQ Luxury Enjoy 20% off up to INR 15,000",
+          "detail": ""
+        },
+        {
+          "title": "Vijay Sales Enjoy 20% off up to INR 10,000",
+          "detail": ""
+        },
+        {
+          "title": "Nykaa Beauty Enjoy 20% off up to INR 2,000",
+          "detail": ""
+        },
+        {
+          "title": "Amazon Enjoy 20% off, up to INR3,000, when you spend INR10,000 or more.",
+          "detail": ""
+        },
+        {
+          "title": "Myntra Enjoy 20% off, up to INR2,500, when you spend INR10,000 or more.",
+          "detail": ""
+        },
+        {
+          "title": "HSBC SERVE Enjoy 10% off, up to INR100, on racquet sports court bookings across India, and get one complimentary slot pe",
+          "detail": ""
+        }
+      ],
+      "status": "Review terms"
+    },
+    {
+      "name": "Axis",
+      "url": "https://www.axisbank.com/grab-deals/online-offers",
+      "items": [
+        {
+          "title": "12% instant discount up to ₹6,500 on Toshiba",
+          "detail": ""
+        },
+        {
+          "title": "7.5% instant discount up to ₹5,000 on Durian",
+          "detail": ""
+        },
+        {
+          "title": "Enjoy exclusive savings of up to ₹12,000 on Emirates flights",
+          "detail": ""
+        },
+        {
+          "title": "10% instant cashback up to ₹10,000 on TCL",
+          "detail": ""
+        },
+        {
+          "title": "12% instant discount up to ₹1,500 on Tata Cliq",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹1,000 on HUL",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹7,000 on Bose",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹5,000 on Canon",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹3,000 on Liebehrr",
+          "detail": ""
+        },
+        {
+          "title": "Instant discount up to ₹10,000 on Xiaomi",
+          "detail": ""
+        },
+        {
+          "title": "5% off up to ₹1,000 on orders of ₹4,999 and above on Blinkit",
+          "detail": ""
+        },
+        {
+          "title": "5% percent instant cashback up to ₹10,000 on Acer",
+          "detail": ""
+        },
+        {
+          "title": "Instant cashback up to ₹5,000 on Marshall",
+          "detail": ""
+        },
+        {
+          "title": "Up to 10% instant cashback on JBL",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹2,000 on Kent",
+          "detail": ""
+        },
+        {
+          "title": "Instant discounts on Ather",
+          "detail": ""
+        },
+        {
+          "title": "Get 20% off on Lionsgate Play Annual subscription",
+          "detail": ""
+        },
+        {
+          "title": "Instant discount offers on Cleartrip",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹10,000 on Vivo",
+          "detail": ""
+        },
+        {
+          "title": "Get ₹500 off on purchases of ₹2,999 or more on Jack & Jones",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹7,500 on Oppo",
+          "detail": ""
+        },
+        {
+          "title": "Get ₹400 off on a minimum purchase of ₹2,199 on Only",
+          "detail": ""
+        },
+        {
+          "title": "Get ₹500 off on a purchase of ₹3,999 on Selected",
+          "detail": ""
+        },
+        {
+          "title": "Up to ₹12,500 discount on Motorola",
+          "detail": ""
+        },
+        {
+          "title": "45% off up to ₹15,000 on Electrolux",
+          "detail": ""
+        },
+        {
+          "title": "10% off up to ₹6,299 on RealMe",
+          "detail": ""
+        },
+        {
+          "title": "5% cashback up to ₹10,000 on a minimum transaction value of ₹30,000 on Bonito Designs",
+          "detail": ""
+        },
+        {
+          "title": "Instant cashback up to ₹3,500 on A.O. Smith",
+          "detail": ""
+        },
+        {
+          "title": "20% off up to ₹8,000 on Godrej Appliances",
+          "detail": ""
+        },
+        {
+          "title": "20% instant cashback up to ₹20,000 on Whirlpool",
+          "detail": ""
+        },
+        {
+          "title": "10% off up to ₹4,000 on Voltas",
+          "detail": ""
+        },
+        {
+          "title": "Up to 12% instant discount on flight bookings on Yatra",
+          "detail": ""
+        },
+        {
+          "title": "Flat 20% off on orders above ₹999 on Ajio",
+          "detail": ""
+        },
+        {
+          "title": "10% off up to ₹4,500 on Nothing",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹3,000 on Dyson",
+          "detail": ""
+        },
+        {
+          "title": "10% instant cash back up ₹5,000 on Eureka Forbes",
+          "detail": ""
+        },
+        {
+          "title": "Discounts on flight bookings on Air India",
+          "detail": ""
+        },
+        {
+          "title": "Up to ₹18,000 off on HP",
+          "detail": ""
+        },
+        {
+          "title": "10% instant discount up to ₹10,000 on Lenovo",
+          "detail": ""
+        },
+        {
+          "title": "25% instant discount up to ₹26,000 on Haier",
+          "detail": ""
+        }
+      ],
+      "status": "Review terms"
+    },
+    {
+      "name": "ICICI",
+      "url": "https://www.icicibank.com/offers",
+      "items": [
+        {
+          "title": "MakeMyTrip",
+          "detail": "Get Up To 15% Instant Discount"
+        },
+        {
+          "title": "Tata Cliq",
+          "detail": "Get 10% Instant Discount"
+        },
+        {
+          "title": "EaseMyTrip",
+          "detail": "Get Up To 20% Off"
+        },
+        {
+          "title": "IXIGO",
+          "detail": "10% discount up to ₹1,000"
+        }
+      ],
+      "status": "Review terms"
+    },
+    {
+      "name": "Kotak",
+      "url": "https://www.kotak.com/en/offers.html",
+      "items": [
+        {
+          "title": "Avis",
+          "detail": "Get upto 35% off via Kotak Credt & Debit Cards on minimum transaction value of ₹1999"
+        },
+        {
+          "title": "Firstcry",
+          "detail": "Up to ₹500 instant discount on Kotak Credit Cards"
+        },
+        {
+          "title": "Income Tax Payments",
+          "detail": "Make Income Tax transactions of minimum ₹20,000 and get flat ₹500 cashback (max. cashback: ₹500)"
+        },
+        {
+          "title": "Haute Sauce",
+          "detail": "Get 20% off on a minimum purchase of ₹1499"
+        },
+        {
+          "title": "Cahoot",
+          "detail": "Get 20% off on a minimum purchase of ₹1499"
+        },
+        {
+          "title": "Nykaa",
+          "detail": "10% instant discount on a Minimum Transaction Value of ₹4000 with Kotak Mahindra Bank Credit Cards. "
+        },
+        {
+          "title": "The Unstoppable Tour",
+          "detail": "Enjoy an early pre-sale window for Kotak Credit Card customers from 2nd October 2026, 12:00PM to 4th"
+        },
+        {
+          "title": "Tata CLiQ",
+          "detail": "Tata CLiQ Fashion & Luxury offer - 12.5% instant discount | Minimum transaction ?3,000 | Maximum dis"
+        },
+        {
+          "title": "District",
+          "detail": "20% instant discount upto ₹10,000 at district via Kotak Solitaire Credit Card"
+        },
+        {
+          "title": "Anantara Vacation",
+          "detail": "Upto 80% instant discount at Anantara Vacation Club via Kotak Solitaire & White Reserve Credit Cards"
+        },
+        {
+          "title": "PVR INOX",
+          "detail": "BOGO on PVR Cards on Kotak Luxe & Insignia"
+        },
+        {
+          "title": "PVR INOX",
+          "detail": "Get PVR Voucher worth 400 on PVR INOX card approval through the PVR app"
+        },
+        {
+          "title": "Eco Mobility",
+          "detail": "Get up to 20% off on car services using Kotak Debit/Credit Cards."
+        },
+        {
+          "title": "Yatra",
+          "detail": "Instant discount up to ₹7,000 on Kotak Credit Card EMI. Book Now."
+        },
+        {
+          "title": "Hero Motorbikes",
+          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop now."
+        },
+        {
+          "title": "Ather",
+          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop now."
+        },
+        {
+          "title": "River Cash",
+          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop Now."
+        },
+        {
+          "title": "Godrej",
+          "detail": "Instant Discount up to ₹2,000 on Kotak Credit Card EMI. Shop Now."
+        },
+        {
+          "title": "Xiaomi",
+          "detail": "Avail up to ₹12,000 instant discount on Kotak Credit Card EMI. Shop now."
+        },
+        {
+          "title": "Realme",
+          "detail": "Avail up to ₹4,000 instant discount on Kotak Credit Card EMI. Shop Now."
+        },
+        {
+          "title": "Eureka forbes",
+          "detail": "Get up to ₹5000 instant discount on Kotak Credit Card EMI"
+        }
+      ],
+      "status": "Review terms"
+    },
+    {
+      "name": "Utkarsh",
+      "url": "https://www.utkarsh.bank/credit-cards",
+      "items": [],
+      "status": "Unavailable"
+    },
+    {
+      "name": "NPCI",
+      "url": "https://www.npci.org.in/",
+      "items": [],
+      "status": "Unavailable"
+    }
+  ]
+}
