@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17T14:24:34+05:30",
+  "checked": "2026-12-18T12:05:40+05:30",
   "sources": [
     {
       "name": "BHIM",
@@ -243,116 +243,14 @@
     {
       "name": "ICICI",
       "url": "https://www.icicibank.com/offers",
-      "items": [
-        {
-          "title": "MakeMyTrip",
-          "detail": "Get Up To 15% Instant Discount"
-        },
-        {
-          "title": "Tata Cliq",
-          "detail": "Get 10% Instant Discount"
-        },
-        {
-          "title": "EaseMyTrip",
-          "detail": "Get Up To 20% Off"
-        },
-        {
-          "title": "IXIGO",
-          "detail": "10% discount up to ₹1,000"
-        }
-      ],
-      "status": "Review terms"
+      "items": [],
+      "status": "Unavailable"
     },
     {
       "name": "Kotak",
       "url": "https://www.kotak.com/en/offers.html",
-      "items": [
-        {
-          "title": "Avis",
-          "detail": "Get upto 35% off via Kotak Credt & Debit Cards on minimum transaction value of ₹1999"
-        },
-        {
-          "title": "Firstcry",
-          "detail": "Up to ₹500 instant discount on Kotak Credit Cards"
-        },
-        {
-          "title": "Income Tax Payments",
-          "detail": "Make Income Tax transactions of minimum ₹20,000 and get flat ₹500 cashback (max. cashback: ₹500)"
-        },
-        {
-          "title": "Haute Sauce",
-          "detail": "Get 20% off on a minimum purchase of ₹1499"
-        },
-        {
-          "title": "Cahoot",
-          "detail": "Get 20% off on a minimum purchase of ₹1499"
-        },
-        {
-          "title": "Nykaa",
-          "detail": "10% instant discount on a Minimum Transaction Value of ₹4000 with Kotak Mahindra Bank Credit Cards. "
-        },
-        {
-          "title": "The Unstoppable Tour",
-          "detail": "Enjoy an early pre-sale window for Kotak Credit Card customers from 2nd October 2026, 12:00PM to 4th"
-        },
-        {
-          "title": "Tata CLiQ",
-          "detail": "Tata CLiQ Fashion & Luxury offer - 12.5% instant discount | Minimum transaction ?3,000 | Maximum dis"
-        },
-        {
-          "title": "District",
-          "detail": "20% instant discount upto ₹10,000 at district via Kotak Solitaire Credit Card"
-        },
-        {
-          "title": "Anantara Vacation",
-          "detail": "Upto 80% instant discount at Anantara Vacation Club via Kotak Solitaire & White Reserve Credit Cards"
-        },
-        {
-          "title": "PVR INOX",
-          "detail": "BOGO on PVR Cards on Kotak Luxe & Insignia"
-        },
-        {
-          "title": "PVR INOX",
-          "detail": "Get PVR Voucher worth 400 on PVR INOX card approval through the PVR app"
-        },
-        {
-          "title": "Eco Mobility",
-          "detail": "Get up to 20% off on car services using Kotak Debit/Credit Cards."
-        },
-        {
-          "title": "Yatra",
-          "detail": "Instant discount up to ₹7,000 on Kotak Credit Card EMI. Book Now."
-        },
-        {
-          "title": "Hero Motorbikes",
-          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop now."
-        },
-        {
-          "title": "Ather",
-          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop now."
-        },
-        {
-          "title": "River Cash",
-          "detail": "Instant discount up to ₹10,000 on Kotak Credit Card EMI. Shop Now."
-        },
-        {
-          "title": "Godrej",
-          "detail": "Instant Discount up to ₹2,000 on Kotak Credit Card EMI. Shop Now."
-        },
-        {
-          "title": "Xiaomi",
-          "detail": "Avail up to ₹12,000 instant discount on Kotak Credit Card EMI. Shop now."
-        },
-        {
-          "title": "Realme",
-          "detail": "Avail up to ₹4,000 instant discount on Kotak Credit Card EMI. Shop Now."
-        },
-        {
-          "title": "Eureka forbes",
-          "detail": "Get up to ₹5000 instant discount on Kotak Credit Card EMI"
-        }
-      ],
-      "status": "Review terms"
+      "items": [],
+      "status": "Unavailable"
     },
     {
       "name": "Utkarsh",
