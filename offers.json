@@ -1,11 +1,11 @@
 {
-  "checked": "2026-12-23T12:45:55+05:30",
+  "checked": "2026-12-24T12:56:40+05:30",
   "sources": [
     {
       "name": "BHIM",
       "url": "https://www.bhimupi.org.in/offers.html",
       "items": [],
-      "status": "No current entries"
+      "status": "Unavailable"
     },
     {
       "name": "CRED",
@@ -250,7 +250,7 @@
       "name": "Kotak",
       "url": "https://www.kotak.com/en/offers.html",
       "items": [],
-      "status": "Check directly"
+      "status": "Unavailable"
     },
     {
       "name": "Utkarsh",
