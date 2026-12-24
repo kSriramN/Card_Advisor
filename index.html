@@ -311,6 +311,9 @@ button.bchip::after{content:"";position:absolute;inset:-7px -6px}
 #billKey{font-size:12px;line-height:1.5;margin:0 0 12px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 14px}
 #billKey[hidden]{display:none}
 #billKey span:before{content:"";display:inline-block;background:var(--flag);width:9px;height:9px;border-radius:50%;margin-right:5px}
+#rupayGuide{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 100%;min-height:44px;border-top:1px solid var(--thsoft);color:var(--th);font-size:14px;font-weight:750;text-decoration:none;margin-bottom:-7px}
+#rupayGuide span{font-size:12px;font-weight:600}
+#rupayGuide:hover,#rupayGuide:focus-visible{text-decoration:underline}
 </style><link rel="stylesheet" href="./pay.css?v=31"></head><body><main>
 <header class="app-header"><div class="hrow"><div class="brandmark"><div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg></div><div><div class="brand"><span class="b1">CARD</span><span class="b2">WISE</span></div><div class="tagline" id="verLabel"></div></div></div><button class="secondary smallbtn" id="backupTop"><span aria-hidden="true">↓</span> Backup</button></div><div class="greetrow" id="greetRow"><span id="greet"></span></div></header>
 <nav class="app-nav" aria-label="Main navigation">
@@ -322,7 +325,8 @@ button.bchip::after{content:"";position:absolute;inset:-7px -6px}
 </nav>
 <div class="view active" id="view-home">
   
-  <section class="datebar"><input type="date" id="datePicker"><span class="soft-pill" id="periodText"></span><button type="button" class="secondary smallbtn" id="todayBtn">Today</button><span id="todayText" hidden></span></section>
+  <section class="datebar"><input type="date" id="datePicker"><span class="soft-pill" id="periodText"></span><button type="button" class="secondary smallbtn" id="todayBtn">Today</button><span id="todayText" hidden></span>
+  <a id="rupayGuide" href="https://app.notion.com/p/Rupay-cards-37d7e9de7e1880d98136e318ca6cc169?source=copy_link" target="_blank" rel="noopener noreferrer">RuPay cards <span>Open in Notion ↗</span></a></section>
   <section class="panel" id="rewardAlertsPanel"><h2 style="margin:0 0 6px">Points expiring soon</h2><div id="rewardAlerts"></div></section>
   <div class="seg"><button type="button" id="segUpi" class="on">UPI</button><button type="button" id="segNon">Non-UPI</button></div><div id="upiList"></div><div id="nonupiList" hidden></div>
 </div>
@@ -826,7 +830,7 @@ $('parseBulk').onclick=()=>showBulkReview(parseBulk($('bulkText').value));$('cle
 function refresh(){renderRecommendations();renderCards();renderExpenses();renderBills();$('backupInfo').textContent=data.updatedAt?'Last saved: '+new Date(data.updatedAt).toLocaleString():'Starter card list loaded. No edits saved yet.';}
 
 /* ===== v19 Declutter ===== */
-const APP_LABEL='v32 · Statement alerts';
+const APP_LABEL='v33 · RuPay cards';
 $('verLabel').textContent=APP_LABEL;$('aboutVer').textContent='CardWise '+APP_LABEL+' · 24 Dec 2026';
 $('chkUpd').onclick=async()=>{const m=$('updMsg');m.textContent='Checking…';try{const t=await(await fetch('./index.html?'+Date.now(),{cache:'no-store'})).text();const r=t.match(/APP_LABEL='([^']+)'/);if(!r){m.textContent='Could not read server version.';return;}if(r[1]===APP_LABEL){m.textContent='You are on the latest: '+APP_LABEL;return;}m.textContent='Updating to '+r[1]+'…';for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload();}catch(e){m.textContent='Offline or unreachable.';}};
 function fmt(n){return n>=1e5?(n/1e5).toFixed(1)+'L':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));}
