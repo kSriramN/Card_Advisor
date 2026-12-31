@@ -328,6 +328,9 @@ button.bchip::after{content:"";position:absolute;inset:-7px -6px}
 #od .odresult{background:var(--thbg);color:var(--ink);border-radius:14px;padding:14px;overflow-wrap:anywhere;font-size:13px}
 #od .odresult strong{display:block;font-weight:800;font-size:26px;color:var(--th);margin:3px 0 9px}
 #od .odrow{display:flex;gap:8px;justify-content:space-between;padding:6px 0;font-size:13px;flex-wrap:wrap}
+#od .odplan{margin:4px 0 8px;padding:9px 11px;border-radius:11px;background:var(--surface,#fff);border:1px solid var(--thsoft)}
+#od .odplan .odrow{font-size:15px;color:var(--th);font-weight:700;padding:0}
+#od .odplan small{display:block;line-height:1.4;margin-top:5px;font-size:12px}
 #od .odrow b{font-variant-numeric:tabular-nums}
 #od .odmonths{margin-top:12px;max-height:190px;overflow:auto}
 #od .odmonths .odrow{border-bottom:1px solid var(--line)}
@@ -863,7 +866,7 @@ $('parseBulk').onclick=()=>showBulkReview(parseBulk($('bulkText').value));$('cle
 function refresh(){renderRecommendations();renderCards();renderExpenses();renderBills();$('backupInfo').textContent=data.updatedAt?'Last saved: '+new Date(data.updatedAt).toLocaleString():'Starter card list loaded. No edits saved yet.';}
 
 /* ===== v19 Declutter ===== */
-const APP_LABEL='v34 · Overdraft';
+const APP_LABEL='v35 · Overdraft';
 $('verLabel').textContent=APP_LABEL;$('aboutVer').textContent='CardWise '+APP_LABEL+' · 31 Dec 2026';
 $('chkUpd').onclick=async()=>{const m=$('updMsg');m.textContent='Checking…';try{const t=await(await fetch('./index.html?'+Date.now(),{cache:'no-store'})).text();const r=t.match(/APP_LABEL='([^']+)'/);if(!r){m.textContent='Could not read server version.';return;}if(r[1]===APP_LABEL){m.textContent='You are on the latest: '+APP_LABEL;return;}m.textContent='Updating to '+r[1]+'…';for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload();}catch(e){m.textContent='Offline or unreachable.';}};
 function fmt(n){return n>=1e5?(n/1e5).toFixed(1)+'L':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));}
@@ -1090,8 +1093,12 @@ function updateOD(){
  const rupees=x=>'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
  const row=(label,value)=>`<div class="odrow"><span>${label}</span><b>${value}</b></div>`;
  const date=(d,day)=>d.toLocaleDateString('en-IN',{timeZone:'UTC',day:day?'numeric':undefined,month:'short',year:'numeric'});
+ const fivePercent=Math.round(Math.round(amount*100)/20)/100;
  result.innerHTML='Estimated interest · '+r.days+(r.days===1?' day':' days')+'<strong>'+rupees(r.interest)+'</strong>'+
-   row('Per day ≈',rupees(r.daily))+row('Balance + interest',rupees(amount+r.interest))+row('Repay on',date(r.end,true));
+   row('Per day ≈',rupees(r.daily))+row('5% of amount used',rupees(fivePercent))+
+   '<div class="odplan">'+row('5% + interest',rupees(fivePercent+r.interest))+
+   '<small>Budget estimate for this period. Check your statement for the minimum due.</small></div>'+
+   row('Full repayment',rupees(amount+r.interest))+row('Period ends',date(r.end,true));
  list.innerHTML='<b>Monthly interest</b>'+r.months.map(m=>row(date(m.date,false)+' · '+m.days+(m.days===1?' day':' days'),rupees(m.interest))).join('');
  list.hidden=false;
 }
