@@ -336,6 +336,34 @@ button.bchip::after{content:"";position:absolute;inset:-7px -6px}
 #od .odmonths .odrow{border-bottom:1px solid var(--line)}
 #od p{font-size:12px;line-height:1.45;margin:12px 0 15px;color:var(--ink)}
 #od [hidden]{display:none!important}
+#plan{scroll-margin-top:125px;margin:10px 0;padding:14px;overflow-wrap:anywhere;color:var(--ink);border:1px solid var(--thsoft);background:linear-gradient(115deg,var(--thbg),white 85%)}
+#plan summary{list-style:none;cursor:pointer}
+#plan summary::-webkit-details-marker{display:none}
+#plan .pr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#plan .pt{font-size:14px;font-weight:750}
+#plan .pm{color:#506078;font-size:12px;font-weight:500;line-height:1.45}
+#plan .pbig{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:4px 0;color:var(--th)}
+#plan .popen{font-size:12px;color:var(--th);font-weight:750}
+#plan .popen:after{content:"View ›"}
+#plan[open] .popen:after{content:"Close ×"}
+#plan button,#planForm button{width:auto;min-height:38px;padding:8px 11px;border-radius:11px;font-size:13px}
+#plan .pnav{margin:13px 0 10px;display:flex;align-items:center;justify-content:space-between}
+#plan .pnav button{font-size:18px;background:white;color:var(--th);border:1px solid var(--thsoft);min-width:40px}
+#plan .pnav #plNow{font-size:13px}
+#plan .pstats{background:white;border:1px solid var(--line);padding:10px 12px;border-radius:13px;font-size:13px;margin:10px 0}
+#plan .pstats .pr+.pr{margin-top:6px}
+#plan .pdanger{color:#ae3446;font-weight:650}
+#plan .pgood{color:#116446;font-weight:650}
+#plan .plist{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+#plan .plist .pm{margin:3px 0 6px}
+#plan .plist button{font-size:12px;min-height:34px;margin-right:5px}
+#plan .pactions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#plan .pactions button{flex:1 1 auto}
+#plan .pactions button:first-child,#planForm button[type=submit]{background:var(--th);color:white}
+#planForm label{display:block;font-size:13px;margin-bottom:14px}
+#planForm input,#planForm select{margin-top:5px;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:45px;font-size:16px;-webkit-appearance:none}
+#planForm [hidden],#plan [hidden]{display:none!important}
+#planForm .muted{margin:10px 0 16px}
 </style><link rel="stylesheet" href="./pay.css?v=31"></head><body><main>
 <header class="app-header"><div class="hrow"><div class="brandmark"><div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg></div><div><div class="brand"><span class="b1">CARD</span><span class="b2">WISE</span></div><div class="tagline" id="verLabel"></div></div></div><button class="secondary smallbtn" id="backupTop"><span aria-hidden="true">↓</span> Backup</button></div><div class="greetrow" id="greetRow"><span id="greet"></span></div></header>
 <nav class="app-nav" aria-label="Main navigation">
@@ -654,7 +682,7 @@ function edit(id){
  $("upi").checked=!!c.upi;$("nonupi").checked=!!c.nonupi;$("formHeading").textContent="Edit card";$("saveCard").textContent="Confirm card update";$("editorSummaryTitle").textContent="✎ Editing "+c.name;$("cardEditor").open=true;$("cardEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function downloadBackup(){
- const obj={app:"CardWise",formatVersion:5,upiApps:data.upiApps||[],payRules:data.payRules||[],exportedAt:new Date().toISOString(),cards:data.cards,transactions:data.transactions||[],bills:data.bills||[],rewardTransactions:data.rewardTransactions||[],rewardsVersion:1,userName:data.userName||"",monthlyTarget:Number(data.monthlyTarget)||0,theme:data.theme||""};
+ const obj={app:"CardWise",formatVersion:6,commitments:data.commitments||[],upiApps:data.upiApps||[],payRules:data.payRules||[],exportedAt:new Date().toISOString(),cards:data.cards,transactions:data.transactions||[],bills:data.bills||[],rewardTransactions:data.rewardTransactions||[],rewardsVersion:1,userName:data.userName||"",monthlyTarget:Number(data.monthlyTarget)||0,theme:data.theme||""};
  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="CardWise-backup-"+iso(new Date())+".json";document.body.appendChild(a);a.click();a.remove();
  try{localStorage.setItem(CHANGE_COUNT_KEY,"0");localStorage.removeItem(GATE_KEY);$("backupToast").classList.remove("show");}catch(e){}
@@ -683,7 +711,7 @@ function lockForBackup(message){
 function unlockAfterBackup(){
  try{localStorage.removeItem(GATE_KEY);}catch(e){}
  $("backupGate").classList.remove("show");$("saveStatus").style.display="none";
- if(data.cards.length===0)showRestoreGate();
+ if(data.cards.length===0&&!data.commitments?.length)showRestoreGate();
 }
 function showRestoreGate(){
  $("restoreGate").classList.add("show");
@@ -696,13 +724,15 @@ function validateBackup(x){
 async function restoreFile(file, fromGate){
  try{
   const x=JSON.parse(await file.text()),cards=validateBackup(x);
-  if(!cards.length)throw Error("The selected backup contains zero cards.");
-  if(!fromGate&&!confirm("Restore "+cards.length+" cards? This replaces the current card list."))return;
+  if(x.commitments!==undefined&&(!Array.isArray(x.commitments)||x.commitments.some(r=>!r||typeof r.id!=="string"||typeof r.title!=="string"||typeof r.kind!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.dueDate)||!(Number(r.amount)>0)||!Number.isFinite(Number(r.amount)))))throw Error("Invalid commitments in this backup.");
+  if(!cards.length&&!x.commitments?.length)throw Error("The selected backup contains zero cards.");
+  if(data.commitments?.length&&!x.commitments?.length&&!confirm("This backup contains no commitments. Replace your existing commitments with an empty list?"))return;
+  if(!fromGate&&!confirm("Restore "+cards.length+" cards? This replaces saved cards, commitments, bills and transactions."))return;
   if(fromGate&&!confirm("Restore "+cards.length+" cards from this backup?"))return;
-  data={version:3,upiApps:Array.isArray(x.upiApps)?x.upiApps:[],payRules:Array.isArray(x.payRules)?x.payRules:[],cards,transactions:Array.isArray(x.transactions)?x.transactions:[],bills:Array.isArray(x.bills)?x.bills:[],rewardTransactions:Array.isArray(x.rewardTransactions)?x.rewardTransactions:[],userName:x.userName||data.userName||"",monthlyTarget:Number(x.monthlyTarget)||0,theme:x.theme||data.theme||"",updatedAt:new Date().toISOString()};persist();clearForm();refresh();document.dispatchEvent(new Event("cardwise-restored"));
+  data={version:3,commitments:x.commitments||[],upiApps:Array.isArray(x.upiApps)?x.upiApps:[],payRules:Array.isArray(x.payRules)?x.payRules:[],cards,transactions:Array.isArray(x.transactions)?x.transactions:[],bills:Array.isArray(x.bills)?x.bills:[],rewardTransactions:Array.isArray(x.rewardTransactions)?x.rewardTransactions:[],userName:x.userName||data.userName||"",monthlyTarget:Number(x.monthlyTarget)||0,theme:x.theme||data.theme||"",updatedAt:new Date().toISOString()};persist();clearForm();refresh();document.dispatchEvent(new Event("cardwise-restored"));
   $("restoreGate").classList.remove("show");
   try{localStorage.setItem(CHANGE_COUNT_KEY,"0");}catch(e){}
- }catch(err){(fromGate?$("restoreStatus"):null).textContent=err.message;if(!fromGate)alert("Restore failed: "+err.message);}
+ }catch(err){if(fromGate)$("restoreStatus").textContent=err.message;if(!fromGate)alert("Restore failed: "+err.message);}
 }
 function del(id){
  const c=data.cards.find(x=>x.id===id);if(!c||!confirm("Delete "+c.name+"?"))return;
@@ -866,7 +896,7 @@ $('parseBulk').onclick=()=>showBulkReview(parseBulk($('bulkText').value));$('cle
 function refresh(){renderRecommendations();renderCards();renderExpenses();renderBills();$('backupInfo').textContent=data.updatedAt?'Last saved: '+new Date(data.updatedAt).toLocaleString():'Starter card list loaded. No edits saved yet.';}
 
 /* ===== v19 Declutter ===== */
-const APP_LABEL='v35 · Overdraft';
+const APP_LABEL='v36 · Commitments';
 $('verLabel').textContent=APP_LABEL;$('aboutVer').textContent='CardWise '+APP_LABEL+' · 31 Dec 2026';
 $('chkUpd').onclick=async()=>{const m=$('updMsg');m.textContent='Checking…';try{const t=await(await fetch('./index.html?'+Date.now(),{cache:'no-store'})).text();const r=t.match(/APP_LABEL='([^']+)'/);if(!r){m.textContent='Could not read server version.';return;}if(r[1]===APP_LABEL){m.textContent='You are on the latest: '+APP_LABEL;return;}m.textContent='Updating to '+r[1]+'…';for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload();}catch(e){m.textContent='Offline or unreachable.';}};
 function fmt(n){return n>=1e5?(n/1e5).toFixed(1)+'L':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));}
@@ -1058,7 +1088,7 @@ refresh();
 try{localStorage.removeItem(GATE_KEY);}catch(e){}
 updateReminderControl();
 if(storageProblem)showRestoreGate();
-else if(data.cards.length===0)showRestoreGate();
+else if(data.cards.length===0&&!data.commitments?.length)showRestoreGate();
 // Count calendar days in UTC so device clock changes do not affect interest.
 function estimateOD(amount,rate,start,count,unit,basis){
  const day=86400000,from=new Date(start+'T00:00:00Z');
@@ -1106,6 +1136,140 @@ $('odStart').value=iso(new Date());
 $('od').addEventListener('input',updateOD);
 $('od').addEventListener('change',updateOD);
 updateOD();
+// Commitments use due dates. Card bills stay in the original Bills ledger.
+{
+ const panel=document.createElement('details');
+ panel.id='plan';panel.className='panel';
+ panel.innerHTML=`<summary><div class="pr"><span class="pt">Monthly commitments</span><span class="popen"></span></div>
+ <div class="pr"><span id="plAmount" class="pbig" aria-live="polite"></span><span id="plPeriod" class="pm"></span></div>
+ <div class="pm" id="plCaption"></div></summary>
+ <div class="pnav"><button id="plPrev" aria-label="Previous month">‹</button><button id="plNow">This month</button><button id="plNext" aria-label="Next month">›</button></div>
+ <div id="plStats" class="pstats"></div>
+ <div class="pactions"><button id="plAdd">＋ Add commitment</button><button id="plBill" class="secondary">＋ Card bill</button></div>
+ <div id="plItems"></div>
+ <div class="pm" style="margin-top:12px">Recorded card bills appear by due date. Purchases in Activity are excluded.</div>`;
+ $('sumCard').after(panel);
+ const form=document.createElement('form');form.id='planForm';fh.appendChild(form);
+ form.innerHTML=`<label>Category<select id="plKind"><option>School fees</option><option>Loan EMI</option><option>Other EMI</option><option>Loan repayment</option><option>Rent</option><option>Utilities</option><option>Insurance</option><option>Medical</option><option>Subscription</option><option>Other</option></select></label>
+ <label>Name<input id="plName" maxlength="80" placeholder="e.g. School term fee" autocomplete="off"></label>
+ <label>Amount per payment (₹)<input id="plValue" inputmode="decimal" data-money required placeholder="0.00"></label>
+ <label>Due date<input type="date" required id="plDate" min="1900-01-01" max="9900-12-31"></label>
+ <label id="plRepeatLabel">Schedule<select id="plRepeat"><option value="once">Once</option><option value="month">Monthly</option></select></label>
+ <label hidden id="plTimesLabel">Payments including the first<input id="plTimes" type="number" inputmode="numeric" min="1" max="600" step="1" value="12"></label>
+ <div class="muted" id="plHint"></div>
+ <button type="submit">Save commitment</button> <button class="secondary" type="button" id="plCancel">Cancel</button>`;
+ let selected='',editing='',shown=[];
+ const current=()=>iso(new Date()).slice(0,7);
+ const chosen=()=>selected||current();
+ const shift=(date,n)=>{
+   const d=new Date(date+'T12:00:00'),year=d.getFullYear(),m=d.getMonth()+n;
+   return iso(new Date(year,m,Math.min(d.getDate(),new Date(year,m+1,0).getDate()),12));
+ };
+ const dayText=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ const records=()=>Array.isArray(data.commitments)?data.commitments:[];
+ const total=rows=>rows.reduce((n,r)=>n+Math.round(Number(r.amount)*100),0);
+ const line=(name,v,cls='')=>`<div class="pr ${cls}"><span>${name}</span><b>${money(v/100)}</b></div>`;
+ function drawPlan(){
+   const m=chosen(),today=iso(new Date()),thisMonth=m===current();
+   const bills=(data.bills||[]).map(b=>({...b,title:data.cards.find(c=>c.id===b.cardId)?.name||'Removed card',kind:'Credit card bill',bill:true}));
+   const all=records().map(r=>({...r,bill:false})).concat(bills).filter(r=>r.dueDate&&Number(r.amount)>0);
+   const rows=all.filter(r=>monthKey(r.dueDate)===m);
+   const earlier=thisMonth?all.filter(r=>!r.paid&&monthKey(r.dueDate)<m):[];
+   const paid=rows.filter(r=>r.paid),pending=rows.filter(r=>!r.paid),open=earlier.concat(pending);
+   const late=open.filter(r=>r.dueDate<today);
+   const sort=(a,b)=>a.dueDate.localeCompare(b.dueDate);
+   shown=open.sort(sort).concat(paid.sort(sort));
+   $('plAmount').textContent=money(total(open)/100);
+   $('plPeriod').textContent=new Date(m+'-01T12:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+   $('plCaption').textContent=!shown.length?'Add fees, EMIs or other payments':!open.length?'All recorded payments cleared':
+     'Still needed · '+open.length+' pending'+(late.length?' · '+late.length+' overdue':' · Next '+dayText(open[0].dueDate));
+   $('plStats').innerHTML=line('Due in '+$('plPeriod').textContent+'',total(rows))+line('Already paid',total(paid),'pgood')+
+     (earlier.length?line('Earlier unpaid items',total(earlier),'pdanger'):'')+line('Still needed',total(open));
+   $('plItems').innerHTML=shown.map((r,i)=>{
+     const status=r.paid?'Paid':r.dueDate<today?'Overdue':r.dueDate===today?'Due today':'Upcoming';
+     const button=(action,label,cls='secondary')=>`<button type="button" class="${cls}" data-i="${i}" data-action="${action}">${label}</button>`;
+     return `<div class="plist"><div class="pr"><b>${esc(r.title)}</b><b>${money(+r.amount)}</b></div>
+      <div class="pm">${r.title===r.kind?'':esc(r.kind)+' · '}${dayText(r.dueDate)} · <span class="${r.paid?'pgood':r.dueDate<today?'pdanger':''}">${status}</span></div>
+      ${button('toggle',r.paid?'Mark unpaid':'Mark paid')}${r.bill?button('bills','View bills'):button('edit','Edit')+button('remove','Delete','danger')}</div>`;
+   }).join('');
+ }
+ function navigate(n){
+   const m=n?shift(chosen()+'-01',n).slice(0,7):current();
+   selected=m===current()?'':m;drawPlan();
+ }
+ $('plPrev').onclick=()=>navigate(-1);$('plNext').onclick=()=>navigate(1);$('plNow').onclick=()=>navigate(0);
+ panel.ontoggle=()=>{if(!panel.open)navigate(0)};
+ function savePlan(rows){
+   const previous=data.commitments;data.commitments=rows;
+   try{persist()}catch(e){data.commitments=previous;alert('Unable to save. Check available storage.');return false}
+   lockForBackup();drawPlan();return true;
+ }
+ function hint(){
+   const repeat=!editing&&$('plRepeat').value==='month';
+   $('plTimesLabel').hidden=!repeat;$('plTimes').disabled=!repeat;$('plTimes').required=repeat;
+   $('plHint').textContent=editing?'Changes apply to this payment only.':'Skip amounts already included in a credit card bill.'+(repeat?' Short months use the last available day.':'');
+ }
+ function editPlan(r){
+   editing=r?.id||'';form.reset();
+   $('plRepeatLabel').hidden=!!editing;
+   $('plDate').value=r?.dueDate||(chosen()===current()?iso(new Date()):chosen()+'-01');
+   if(r){$('plKind').value=r.kind;$('plValue').value=fmtMoney(r.amount);$('plName').value=r.title}
+   hint();openSheet(editing?'Edit commitment':'New commitment',form);
+ }
+ $('plRepeat').onchange=hint;$('plCancel').onclick=closeSheet;$('plAdd').onclick=()=>editPlan();
+ $('plBill').onclick=()=>{
+   if(!data.cards.length)return alert('Add a card in Cards first.');
+   $('billForm').reset();$('billMonth').value=current();$('billStatementDate').value=iso(new Date());
+   $('billDueDate').value=chosen()===current()?iso(new Date()):chosen()+'-01';
+   openSheet('Add card bill',$('billForm'));
+ };
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const amount=Number($('plValue').value.replace(/,/g,'')),kind=$('plKind').value,title=$('plName').value.trim()||kind,dueDate=$('plDate').value;
+   if(!Number.isFinite(amount)||amount<=0||!Number.isSafeInteger(Math.round(amount*100)))return alert('Enter a valid amount.');
+   const count=editing||$('plRepeat').value==='once'?1:Number($('plTimes').value);
+   const rows=records().slice(),series=crypto.randomUUID(),incoming=[];
+   for(let i=0;i<count;i++){
+     const d=shift(dueDate,i);
+     incoming.push({title,kind,amount,dueDate:d});
+   }
+   if(incoming.some(a=>rows.some(b=>b.id!==editing&&b.dueDate===a.dueDate&&b.title===a.title&&b.amount===a.amount))&&!confirm('A matching payment already exists. Save another?'))return;
+   if(editing){
+     const i=rows.findIndex(x=>x.id===editing);if(i<0)return;
+     rows[i]={...rows[i],...incoming[0]};
+   }else{
+     incoming.forEach((r,i)=>rows.push({...r,id:series+'-'+i,series:count>1?series:'',paid:false}));
+   }
+   if(savePlan(rows)){selected=monthKey(dueDate)===current()?'':monthKey(dueDate);drawPlan();closeSheet();panel.scrollIntoView({block:'start'})}
+ };
+ $('plItems').onclick=e=>{
+   const btn=e.target.closest('button');if(!btn)return;
+   const r=shown[+btn.dataset.i],action=btn.dataset.action;if(!r)return;
+   if(action==='bills')return showView('bills');
+   if(r.bill){
+     const field=r.paid?'billUnpay':'billPay',attr=r.paid?'data-bill-unpay':'data-bill-pay';
+     const control=[...$('billList').querySelectorAll('['+attr+']')].find(el=>el.dataset[field]===String(r.id));
+     if(control)control.click();return;
+   }
+   if(action==='edit')return editPlan(r);
+   if(action==='toggle')return savePlan(records().map(x=>x.id===r.id?{...x,paid:!x.paid,paidDate:x.paid?'':iso(new Date())}:x));
+   if(action==='remove'){
+     if(!confirm('Delete '+r.title+' due '+dayText(r.dueDate)+'?'))return;
+     const later=x=>r.series&&x.series===r.series&&x.dueDate>r.dueDate&&!x.paid;
+     const n=records().filter(later).length;
+     const future=n&&confirm('Also delete '+n+' later unpaid instalment(s)? Cancel keeps them.');
+     savePlan(records().filter(x=>x.id!==r.id&&!(future&&later(x))));
+   }
+ };
+ const beforePlanRefresh=refresh;
+ refresh=function(){beforePlanRefresh();drawPlan()};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawPlan()});
+ panel.addEventListener('toggle',()=>{if(panel.open)drawPlan()});
+ let lastPlanDay=iso(new Date());
+ setInterval(()=>{const today=iso(new Date());if(today!==lastPlanDay){lastPlanDay=today;drawPlan()}},60000);
+ drawPlan();
+}
+
 if(typeof setupPay==="function")setupPay({$,esc,iso,dayInRange,daysUntilStatement,get:()=>data,persist,lockForBackup});
 if(location.hash==='#hsbc' && $('hsbcSetup')){
  showView('settings');
