@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T13:49:31+05:30",
+  "checked": "2027-01-02T13:14:59+05:30",
   "sources": [
     {
       "name": "BHIM",
@@ -126,6 +126,10 @@
           "detail": ""
         },
         {
+          "title": "Flat 20% off up to ₹20,000 on international flights and hotels",
+          "detail": ""
+        },
+        {
           "title": "Up to 30% off on international travel deals",
           "detail": ""
         },
@@ -162,7 +166,7 @@
       "name": "Kotak",
       "url": "https://www.kotak.com/en/offers.html",
       "items": [],
-      "status": "Unavailable"
+      "status": "Check directly"
     },
     {
       "name": "Utkarsh",
